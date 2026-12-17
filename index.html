@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090f">
+  <title>Galih Rexy — Developer & Digital Creator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #09090f;
+      --surface: #11111b;
+      --text: #f5f5fa;
+      --muted: #9292a6;
+      --accent: #a78bfa;
+      --cyan: #67e8f9;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #7c3aed;
+      filter: blur(180px);
+      opacity: .14;
+      top: -250px;
+      left: 25%;
+      pointer-events: none;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(20px);
+      background: rgba(9,9,15,.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font: 700 23px 'Space Grotesk';
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: white; }
+
+    /* HERO */
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content { max-width: 780px; }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: 30px;
+      padding: 9px 15px;
+      color: #c5c5d4;
+      font-size: 12px;
+      margin-bottom: 35px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #4ade80;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font: 700 clamp(55px, 9vw, 105px)/.98 'Space Grotesk';
+      letter-spacing: -7px;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(100deg, #a78bfa, #67e8f9);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+      margin: 28px 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 23px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #101018;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 0;
+      bottom: 70px;
+      color: #444455;
+      font: 500 12px 'Space Grotesk';
+      letter-spacing: 3px;
+    }
+
+    /* SECTION */
+    section.content-section { padding: 100px 0; }
+
+    .section-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font: 600 clamp(32px, 5vw, 48px) 'Space Grotesk';
+      letter-spacing: -2px;
+      margin-bottom: 45px;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 14px;
+    }
+
+    .about-text p + p { margin-top: 17px; }
+
+    .about-card {
+      background: linear-gradient(145deg, #171526, #11111b);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::after {
+      content: "GR";
+      position: absolute;
+      right: -10px;
+      bottom: -55px;
+      font: 700 180px 'Space Grotesk';
+      color: rgba(255,255,255,.025);
+    }
+
+    .about-card h3 {
+      font: 600 25px 'Space Grotesk';
+      margin-bottom: 10px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .location {
+      display: inline-block;
+      margin-top: 30px;
+      color: var(--cyan);
+      font-size: 12px;
+    }
+
+    /* SKILLS */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 13px 19px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #d0cfe0;
+      transition: .25s;
+    }
+
+    .skill:hover {
+      border-color: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 14px;
+      transition: .3s;
+    }
+
+    .project:hover {
+      border-color: #a78bfa70;
+      transform: translateY(-5px);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font: 600 12px 'Space Grotesk';
+      margin-bottom: 35px;
+    }
+
+    .project h3 {
+      font: 600 23px 'Space Grotesk';
+      margin-bottom: 12px;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .project-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .project-tags span {
+      font-size: 10px;
+      padding: 6px 10px;
+      border-radius: 5px;
+      background: #a78bfa12;
+      color: #b9a7ff;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      padding: 85px 25px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #171526, #10101a);
+      border-radius: 20px;
+    }
+
+    .contact h2 {
+      font: 700 clamp(35px, 6vw, 60px) 'Space Grotesk';
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 35px 0;
+      margin-top: 90px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .socials { display: flex; gap: 22px; }
+    .socials a:hover { color: var(--accent); }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 700px) {
+      .nav-links { gap: 14px; font-size: 11px; }
+      .hero { min-height: 620px; }
+      h1 { letter-spacing: -4px; }
+      .hero-index { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .projects { grid-template-columns: 1fr; }
+      section.content-section { padding: 70px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">galih<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container hero" id="home">
+      <div class="hero-content">
+        <div class="availability">
+          <span class="dot"></span>
+          Web Developer · Indonesia
+        </div>
+
+        <div class="eyebrow">HELLO, I'M</div>
+
+        <h1>
+          Galih<br>
+          <span class="gradient">Rexy.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Turning ideas into digital experiences.
+          I build modern web applications with a focus
+          on functionality, performance, and thoughtful design.
+        </p>
+
+        <div class="actions">
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work ↗
+          </a>
+          <a href="https://www.instagram.com/galih_rexy/"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn-outline">
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-index">PORTFOLIO / 2026</div>
+    </div>
+
+    <section class="content-section" id="about">
+      <div class="container reveal">
+        <div class="section-label">01 — ABOUT ME</div>
+        <h2 class="section-title">A little about me.</h2>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I'm Galih Rexy, a web developer who enjoys
+              building digital products and solving problems
+              through technology.
+            </p>
+            <p>
+              My work revolves around frontend development,
+              modern web architecture, and creating interfaces
+              that are not only visually appealing but also
+              practical and scalable.
+            </p>
+            <p>
+              I believe good software is more than just code.
+              It's about understanding problems, making
+              thoughtful decisions, and delivering real value.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>Beyond the code.</h3>
+            <p>
+              Curious mind. Continuous learner.
+              Always exploring new ideas, technologies,
+              and ways to build better things.
+            </p>
+            <span class="location">⌖ Bandung, Indonesia</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="skills">
+      <div class="container reveal">
+        <div class="section-label">02 — TECH STACK</div>
+        <h2 class="section-title">Tools I work with.</h2>
+
+        <div class="skills">
+          <div class="skill">JavaScript</div>
+          <div class="skill">TypeScript</div>
+          <div class="skill">React</div>
+          <div class="skill">Next.js</div>
+          <div class="skill">Vue.js</div>
+          <div class="skill">Tailwind CSS</div>
+          <div class="skill">HTML & CSS</div>
+          <div class="skill">Git & GitLab</div>
+          <div class="skill">REST API</div>
+          <div class="skill">UI Development</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="projects">
+      <div class="container reveal">
+        <div class="section-label">03 — SELECTED WORK</div>
+        <h2 class="section-title">Things I've worked on.</h2>
+
+        <div class="projects">
+          <article class="project">
+            <div class="project-number">PROJECT / 01</div>
+            <h3>Portal Satu Data Indonesia</h3>
+            <p>
+              Contributing to the development of a data
+              governance platform, building frontend
+              interfaces and integrated application features.
+            </p>
+            <div class="project-tags">
+              <span>Next.js</span>
+              <span>TypeScript</span>
+              <span>Tailwind CSS</span>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-number">PROJECT / 02</div>
+            <h3>AI Dataset Discovery</h3>
+            <p>
+              Exploring AI-powered dataset discovery,
+              semantic search, and intelligent data
+              exploration experiences.
+            </p>
+            <div class="project-tags">
+              <span>Vue.js</span>
+              <span>AI Integration</span>
+              <span>API</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container reveal" id="contact">
+      <div class="contact">
+        <div class="section-label">04 — GET IN TOUCH</div>
+        <h2>Let's build<br>something great.</h2>
+        <p>
+          Have an interesting idea or just want to connect?
+          My social inbox is open.
+        </p>
+        <a href="https://www.instagram.com/galih_rexy/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-primary">
+          Say Hello on Instagram ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Galih Rexy. Made with curiosity.</span>
+      <div class="socials">
+        <a href="https://www.instagram.com/galih_rexy/"
+           target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
